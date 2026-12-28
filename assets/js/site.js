@@ -1,13 +1,11 @@
-// Aquaservice v2: шапка, меню, появления, было/стало, схема, форма. Без библиотек.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mob = matchMedia('(max-width: 767px)'); // телефон: ленты вместо столбиков, «что внутри» листается вбок
-  const touchMap = matchMedia('(max-width: 1023px)'); // схема: точки и подписи под ней вместо всплывающих карточек
+  const mob = matchMedia('(max-width: 767px)');
+  const touchMap = matchMedia('(max-width: 1023px)');
   const goal = (name) => { if (window.ym && window.METRIKA_ID) window.ym(window.METRIKA_ID, 'reachGoal', name); };
 
-  // ---------- шапка: фон после 24px, прячется при прокрутке вниз ----------
   const header = $('.header');
   const burger = $('.burger');
   const nav = $('#nav');
@@ -21,16 +19,14 @@
     lastY = y;
   };
 
-  // ---------- меню на телефоне ----------
   if (burger && nav) {
     const toggle = (open) => {
       burger.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('open', open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
-      document.documentElement.classList.toggle('nav-open', open); // кнопка связи в углу прячется под меню
+      document.documentElement.classList.toggle('nav-open', open);
       if (open) document.dispatchEvent(new Event('fab:close'));
       header.classList.remove('is-hidden');
-      // список начинается под шапкой, даже если над ней полоска черновика
       if (open) nav.style.paddingTop = Math.round(header.getBoundingClientRect().bottom + 24) + 'px';
     };
     burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
@@ -39,11 +35,9 @@
     matchMedia('(min-width: 1101px)').addEventListener('change', (m) => { if (m.matches) toggle(false); });
   }
 
-  // ---------- появления ----------
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   $$('.rv, .rv-ph').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
 
-  // ---------- уведомления «как на телефоне» ----------
   $$('.push[data-anim]').forEach((p) => {
     let timer;
     const cycle = () => {
@@ -57,7 +51,6 @@
     }).observe(p);
   });
 
-  // ---------- карточка «Текущие данные» на первом экране: появляется один раз и остаётся ----------
   $$('.now[data-anim]').forEach((c) => {
     new IntersectionObserver(([e], o) => {
       if (!e.isIntersecting) return;
@@ -66,8 +59,6 @@
     }).observe(c);
   });
 
-  // ---------- экраны приложения: линия pH дорисовывается, метка тока встаёт на место, показания досчитываются ----------
-  // Срабатывает, когда экран на виду (на телефоне — когда его долистали в ленте). Без анимации всё стоит сразу.
   const fmt = (v, src) => { const d = (src.split(',')[1] || '').length; return v.toFixed(d).replace('.', ','); };
   const counts = $$('[data-count]');
   if (!reduce) counts.forEach((el) => (el.textContent = el.dataset.from));
@@ -90,7 +81,6 @@
   $$('[data-draw]').forEach((el) => (reduce ? el.classList.add('is-drawn') : drawIO.observe(el)));
   if (!reduce) counts.forEach((el) => drawIO.observe(el));
 
-  // ---------- было / стало ----------
   $$('[data-ba]').forEach((ba) => {
     const range = $('input[type=range]', ba);
     const pins = $$('.ba-pin', ba);
@@ -100,8 +90,6 @@
     };
     range.addEventListener('input', () => set(+range.value));
     set(+range.value);
-    // стартует на «было» (видны все четыре прибора); при первом показе один раз плавно уходит к «стало»,
-    // дальше ползунок у пользователя. Без анимации (reduce) остаётся на «было»
     if (!reduce) {
       const to = +(ba.dataset.to || 32);
       const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
@@ -125,8 +113,6 @@
     }
   });
 
-  // ---------- схема с точками ----------
-  // data-open — узел, карточка которого открыта сразу (на главной «Фильтрация»)
   $$('[data-map]').forEach((map) => {
     const box = $('.map-img', map);
     const def = +(map.dataset.open || 0);
@@ -138,12 +124,7 @@
       open = null;
       requestAnimationFrame(() => fabFrame());
     };
-    // планшет и телефон: точка или подпись под схемой выбирает узел, его карточка стоит под подписями
-    // (подписи не сдвигаются под пальцем, когда карточка меняет высоту); если карточка ниже экрана, подкручиваем к ней
     const pts = $$('.hs', map), chips = $$('.ml-h', map), cards = $$('.hs-card', map);
-    // большой экран: карточка всплывает в пределах схемы и не закрывает ни одной точки.
-    // Пробуем справа и слева от точки, под ней и над ней, потом свободные углы схемы, ближний первым;
-    // если чисто нигде, берём место, где закрыто меньше всего точек
     const place = (i) => {
       const btn = pts[i], card = cards[i];
       const mr = map.getBoundingClientRect(), ir = box.getBoundingClientRect();
@@ -163,7 +144,7 @@
       card.style.top = best[1] + 'px';
       btn.setAttribute('aria-expanded', 'true');
       open = { btn, card, i };
-      requestAnimationFrame(() => fabFrame()); // кнопка в углу уступает открытой карточке
+      requestAnimationFrame(() => fabFrame());
     };
     const select = (i) => {
       pts.forEach((p, k) => { p.classList.toggle('is-sel', k === i); p.setAttribute('aria-expanded', String(k === i)); });
@@ -175,7 +156,6 @@
       if (r.bottom > innerHeight - 24) scrollBy({ top: r.bottom - innerHeight + 96, behavior: reduce ? 'auto' : 'smooth' });
     };
     chips.forEach((c, i) => c.addEventListener('click', () => { if (touchMap.matches) { select(i); reveal(cards[i]); } }));
-    // при смене режима открытый узел сохраняется, иначе открывается узел по умолчанию
     const setMode = () => {
       const was = open ? open.i : chips.findIndex((c) => c.getAttribute('aria-pressed') === 'true');
       const k = was < 0 ? def : was;
@@ -202,13 +182,11 @@
     });
     document.addEventListener('click', (e) => { if (open && !open.card.contains(e.target)) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    // открытая карточка остаётся у своей точки при изменении окна и после загрузки шрифтов
     const replace = () => { if (open && !touchMap.matches) { const i = open.i; close(); place(i); } };
     addEventListener('resize', replace);
     addEventListener('load', replace);
   });
 
-  // ---------- шаги-труба и липкая сцена «что внутри» ----------
   const stepsEl = $('[data-steps]');
   const stepItems = stepsEl ? $$('.step', stepsEl) : [];
   const inside = $('[data-inside]');
@@ -224,10 +202,6 @@
     }
     window.__inside = { p, step: i, kinds: (iSteps[i].dataset.c || '').split(' ').filter(Boolean) };
   };
-  // на телефоне шаги листаются вбок: положение ленты ведёт 3D так же, как прокрутка на большом экране
-  // (первая карточка: блок целиком с открытой дверцей, со второй детали расходятся)
-  // Высота ленты идёт за карточкой на экране: короткие шаги без пустого низа, длинный последний
-  // раскрывается по ходу листания. Естественные высоты карточек меряем заранее.
   let iH = [], iPad = 0;
   const measureRail = () => {
     if (!iRail) return;
@@ -257,7 +231,6 @@
   if (iRail) {
     let t = false;
     iRail.addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { onInsideRail(); t = false; }); } }, { passive: true });
-    // полоски под шагами: нажатие листает к шагу
     iBars.forEach((b, k) => b.addEventListener('click', () => {
       if (!mob.matches) return;
       const max = iRail.scrollWidth - iRail.clientWidth;
@@ -293,10 +266,6 @@
   };
   onInsideRail();
 
-  // ---------- свечение фона: одно на экран, стоит за главным визуалом секции ----------
-  // Якорь — элемент с data-glow. Активен тот, что ближе всего к середине экрана.
-  // При смене якоря свечение за 1,3 с переезжает к новому, потом держится за ним при прокрутке.
-  // data-glow="off" гасит свечение (таблицы, тёмно-синие панели, вопросы), "soft" делает его слабее.
   const glow = $('.bg-fx i');
   const anchors = $$('[data-glow]');
   let glowFrame = () => {};
@@ -308,7 +277,6 @@
       const r = el.getBoundingClientRect(), vh = innerHeight;
       const lo = Math.max(r.top, 0), hi = Math.min(r.bottom, vh);
       let y = r.top + r.height / 2;
-      // у высокого якоря свечение держится в его видимой части
       if (hi > lo) y = Math.min(Math.max(y, lo + (hi - lo) * 0.3), hi - (hi - lo) * 0.3);
       const s = Math.min(1.3, Math.max(0.75, Math.max(r.width, r.height * 1.2) / 760));
       return { x: r.left + r.width / 2, y, s };
@@ -323,7 +291,7 @@
         if (el === cur) cd = d;
         if (d < bd) { bd = d; best = el; }
       }
-      if (cur && best !== cur && cd < far && cd - bd < 48) return cur; // не дёргаться между соседями
+      if (cur && best !== cur && cd < far && cd - bd < 48) return cur;
       return bd < far ? best : null;
     };
     const frame = (now) => {
@@ -332,7 +300,6 @@
       const mode = el ? el.dataset.glow : 'off';
       const on = mode !== 'off';
       if (el !== cur) {
-        // переезжаем, только если свечение уже видно; иначе появляется сразу на месте
         tw = on && lit && pos && !reduce ? { t0: now, x: pos.x, y: pos.y + scrollY, s: pos.s } : null;
         cur = el;
         lit = on;
@@ -352,15 +319,10 @@
     addEventListener('load', glowFrame);
   }
 
-  // ---------- круглая кнопка связи в углу ----------
-  // Видна на всех страницах. Уступает место форме заявки и кнопкам: когда под ней поле, «Отправить»
-  // или кнопка страницы, она уходит и возвращается, когда они уехали. На телефоне появляется,
-  // когда кнопки первого экрана ушли вверх: пока они на экране или ещё ниже, второй призыв не нужен.
   const fab = $('[data-fab]');
   let fabFrame = () => {};
   if (fab) {
     const fbtn = $('.fab-btn', fab), panel = $('.fab-panel', fab);
-    // ещё уступает пунктам полосы первого экрана, точкам и открытой карточке схемы, колонке PRO Cl в таблице сравнения
     const guard = [...$$('.lead-form > *'), ...$$('.btn, .ba-tag, .link-arrow, .hero-facts li, .hs, .hs-card').filter((b) => !b.closest('.fab, .header, .lead-form')), ...$$('.cmp td, .cmp thead th:not(:first-child)')];
     const firstBtns = $$('main > section:first-of-type :is(.btn, .trio > a)');
     let kbd = false, typing = false;
@@ -375,7 +337,6 @@
     document.addEventListener('fab:close', () => set(false));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fab.classList.contains('open')) set(false, true); });
     document.addEventListener('click', (e) => { if (fab.classList.contains('open') && !fab.contains(e.target)) set(false); });
-    // Tab ходит по кругу внутри открытой карточки; если фокус всё же ушёл наружу, карточка закрывается
     fab.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab' || !fab.classList.contains('open')) return;
       const f = [fbtn, ...$$('a[href], button', panel)];
@@ -385,7 +346,6 @@
     });
     fab.addEventListener('focusout', (e) => { if (fab.classList.contains('open') && e.relatedTarget && !fab.contains(e.relatedTarget)) set(false); });
     panel.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
-    // «Оставить заявку»: на странице с формой плавно к полям, иначе обычный переход на форму в контактах
     const cta = $('[data-fab-form]', panel);
     cta.addEventListener('click', (e) => {
       const form = cta.getAttribute('href').startsWith('#') && $('.lead-form');
@@ -407,11 +367,9 @@
       if (over && fab.classList.contains('open')) set(false);
       fab.classList.toggle('is-away', over);
     };
-    // мягкое появление после загрузки
     setTimeout(() => fab.classList.add('is-ready'), reduce ? 0 : 500);
   }
 
-  // ---------- таблица сравнения на телефоне листается вбок: затухание у правого края гаснет в конце ----------
   $$('[data-cmp]').forEach((card) => {
     const x = $('.cmp-x', card);
     const upd = () => { card.classList.toggle('is-end', x.scrollWidth - x.clientWidth - x.scrollLeft < 4); fabFrame(); };
@@ -420,7 +378,6 @@
     upd();
   });
 
-  // ---------- ленты на телефоне: карточки листаются вбок, полоски под ними показывают, где вы ----------
   $$('[data-rail]').forEach((rail) => {
     const items = [...rail.children];
     if (items.length < 2) return;
@@ -466,8 +423,6 @@
   fabFrame();
   glowFrame();
 
-  // ---------- видео: играют только на экране ----------
-  // ролик с <source data-src> качается, только когда подходит к экрану: autoplay перебивает preload="none"
   $$('video[autoplay]').forEach((v) => {
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
     let lazy = $$('source[data-src]', v);
@@ -481,7 +436,6 @@
       v.play().catch(() => {});
     }, { rootMargin: '300px 0px' }).observe(v);
   });
-  // ---------- вопросы: открыт один за раз ----------
   $$('.faq').forEach((faq) => {
     faq.addEventListener('toggle', (e) => {
       if (e.target.tagName !== 'DETAILS' || !e.target.open) return;
@@ -489,8 +443,6 @@
     }, true);
   });
 
-  // ---------- вопросы: первые несколько, остальные по кнопке «Ещё» ----------
-  // ---------- вопросы: на телефоне первые несколько, остальные по кнопке ----------
   $$('.faq[data-more]').forEach((faq) => {
     const items = $$('details', faq), n = +faq.dataset.more, rest = items.length - n;
     if (rest < 2) return;
@@ -509,7 +461,6 @@
     });
   });
 
-  // ---------- характеристики: на телефоне первые строки, остальное по кнопке ----------
   $$('.spec-more').forEach((btn) => {
     const table = $('#' + btn.getAttribute('aria-controls'));
     const label = btn.firstChild.textContent;
@@ -521,8 +472,6 @@
     });
   });
 
-  // ---------- кнопка у версии отмечает её в форме, кнопка способа покупки отмечает «Что нужно» ----------
-  // на телефоне заголовок формы и контакты занимают весь экран: ведём сразу к полям, как круглая кнопка
   const toFields = (e) => {
     const form = $('.lead-form');
     if (!form || !mob.matches) return;
@@ -538,8 +487,6 @@
       })
     )
   );
-  // «Получить условия»: к полям формы, курсор в «Организацию» сразу в обработчике нажатия, чтобы на iPhone открылась клавиатура
-  // переход по якорю после обработчика снимает фокус, поэтому на всех ширинах прокручиваем сами
   $$('[data-org]').forEach((a) =>
     a.addEventListener('click', (e) => {
       const org = $('.lead-form input[name="org"]');
@@ -553,7 +500,6 @@
     })
   );
 
-  // ---------- форма ----------
   $$('.lead-form').forEach((form) => {
     const status = $('.form-status', form);
     form.addEventListener('submit', async (e) => {
@@ -604,7 +550,6 @@
     form.addEventListener('change', (e) => e.target.closest?.('.consent')?.classList.remove('invalid'));
   });
 
-  // ---------- цели метрики ----------
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (!a) return;
