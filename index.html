@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автоматика для бассейна: контроллер Aquaservice</title>
+<meta name="description" content="Контроллер в щит техпомещения: фильтрация постоянно или по расписанию, нагрев, долив, дозация химии, защита насоса фильтрации. С модулем связи весь бассейн видно в телефоне. Четыре версии, цена по запросу.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://xyaro-adm.github.io/akvas-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aquaservice">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Контроллер, который сам управляет бассейном">
+<meta property="og:description" content="Ставится в щит техпомещения и ведёт фильтрацию, нагрев, долив и химию. Насос фильтрации бережёт от сухого хода и перегрузки, а с модулем связи весь бассейн видно в телефоне.">
+<meta property="og:url" content="https://xyaro-adm.github.io/akvas-site/">
+<meta property="og:image" content="https://xyaro-adm.github.io/akvas-site/assets/img/og.jpg?v=3f853e54">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Контроллер Aquaservice для бассейна">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F6FC">
+<link rel="icon" href="/akvas-site/favicon.ico" sizes="any">
+<link rel="icon" href="/akvas-site/assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/akvas-site/apple-touch-icon.png">
+<link rel="preload" href="/akvas-site/assets/fonts/inter-tight-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/akvas-site/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/akvas-site/assets/fonts/inter-tight-l-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/akvas-site/assets/css/site.css?v=3f853e54">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"Аквасервис","alternateName":"Aquaservice","url":"https://xyaro-adm.github.io/akvas-site","logo":"https://xyaro-adm.github.io/akvas-site/assets/img/logo.svg"},{"@context":"https://schema.org","@type":"Product","name":"Контроллер для бассейна Aquaservice","brand":{"@type":"Brand","name":"Aquaservice"},"description":"Контроллер в щит техпомещения: фильтрация постоянно или по расписанию, нагрев, долив, дозация химии, защита насоса фильтрации. С модулем связи весь бассейн видно в телефоне. Четыре версии, цена по запросу.","image":"https://xyaro-adm.github.io/akvas-site/assets/img/hero-poster.webp"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Кто поставит и настроит контроллер?","acceptedAnswer":{"@type":"Answer","text":"Монтажная или сервисная компания. Программа уже в контроллере, на объекте она задаёт режимы и расписания в меню. Если нужно, поможем укомплектовать объект, смонтировать оборудование, настроить и провести пусконаладку. Цена зависит от расстояния."}},{"@type":"Question","name":"Сколько стоит контроллер?","acceptedAnswer":{"@type":"Answer","text":"Зависит от версии и опций, а ещё от того, нужна ли сборка или монтаж. Оставьте заявку, пришлём расчёт с НДС или без."}},{"@type":"Question","name":"Как контроллер понимает, что насос работает всухую?","acceptedAnswer":{"@type":"Answer","text":"По току. Для насоса задают нижний и верхний предел. Когда насос качает воздух, ток падает, а когда его клинит, растёт. Стоит току выйти за предел, контроллер останавливает насос и поднимает аварию. С модулем связи она приходит в приложение на телефон и ПК."}},{"@type":"Question","name":"Чем PRO дозирует хлор?","acceptedAnswer":{"@type":"Answer","text":"Гипохлоритом натрия. Он жидкий, дозируется и проходит по СанПиН."}},{"@type":"Question","name":"Пьезокнопка есть в любой версии?","acceptedAnswer":{"@type":"Answer","text":"Да, даже в Aquaservice. Кнопку ставите свою или берёте нашу. Она включает насос аттракциона: противоток, водопад, гейзер."}},{"@type":"Question","name":"Что будет, если на объекте пропала связь?","acceptedAnswer":{"@type":"Answer","text":"Контроллер продолжает работать по своей программе. Пропадут только уведомления и управление с телефона. В приложении объект будет помечен «Прибор не на связи», и вы сразу поймёте, что дело в связи."}},{"@type":"Question","name":"Можно управлять на месте, без телефона?","acceptedAnswer":{"@type":"Answer","text":"Да, через меню на самом контроллере. В PRO и PRO Cl можно поставить выносной монитор: сенсорный экран 7″ вешают там, где удобно, и в техпомещение ходить не нужно."}},{"@type":"Question","name":"Можно купить только контроллер?","acceptedAnswer":{"@type":"Answer","text":"Да. В комплекте контроллер с программой нужной версии, датчик тока насоса фильтрации и инструкция, у PRO и PRO Cl ещё модули pH и Redox. Со склада уходит сразу, остальное докупаете под объект. Контроллер можно поставить в свой щит или взять наш щит IP40 или IP54 и собрать всё в нём. Монтаж и наладку на объекте делаем по отдельному прайсу, цена зависит от расстояния."}},{"@type":"Question","name":"На каких условиях работаем?","acceptedAnswer":{"@type":"Answer","text":"Полная техподдержка и помощь с подключением: покажем на схеме, куда что идёт. Оставьте заявку с названием организации, пришлём условия и расчёт."}},{"@type":"Question","name":"Можно поставить насосы и электроды, с которыми мы уже работаем?","acceptedAnswer":{"@type":"Answer","text":"Да. Подходят стандартные электроды pH и Redox и насосы дозации трёх типов управления, список на странице версий. Своих нет, возьмите у нас."}},{"@type":"Question","name":"Нужно ли программировать контроллер?","acceptedAnswer":{"@type":"Answer","text":"Нет. Программа уже в контроллере. На объекте вы задаёте режимы и расписания через меню."}},{"@type":"Question","name":"Кто платит за SIM‑карту?","acceptedAnswer":{"@type":"Answer","text":"SIM‑карта нужна только сотовому модулю: ставите свою, тариф выбираете сами."}},{"@type":"Question","name":"Нужно ли обновлять прошивку?","acceptedAnswer":{"@type":"Answer","text":"Обычно не нужно. Если понадобится, приедет наш инженер или контроллер можно отправить нам."}},{"@type":"Question","name":"Что с гарантией на насосы и электроды?","acceptedAnswer":{"@type":"Answer","text":"На них действует гарантия производителя. Если брали их у нас, с гарантийным случаем поможем сами. Нужен срочный ремонт контроллера? Позвоните, подскажем самый быстрый путь."}}]}]</script>
+</head>
+<body class="is-preview home">
+<div class="bg-fx" aria-hidden="true"><i><b></b></i></div>
+
+<div class="preview-bar">Черновик сайта. <b>Жёлтым</b> отмечены места, где нужны данные от владельца</div>
+<header class="header">
+  <div class="container header-in">
+    <a class="logo" href="/akvas-site/" aria-label="Aquaservice, на главную"><img class="logo-c" src="/akvas-site/assets/img/logo.svg" alt="" width="43" height="40"><img class="logo-w" src="/akvas-site/assets/img/logo-white.svg" alt="" width="43" height="40"><span>Aquaservice<small>контроллер для бассейна</small></span></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="/akvas-site/bloki">Версии</a><a href="/akvas-site/obekty">Объекты</a><a href="/akvas-site/dokumenty">Документы</a><a href="/akvas-site/kontakty">Контакты</a>
+      <a class="phone-link" href="tel:+79050170001">+7 905 017-00-01</a>
+      <a class="btn btn--s" href="#zayavka">Запросить цену</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="container hero-in">
+    <div class="hero-text">
+      <p class="label">Система управления бассейнами</p>
+      <h1 class="display">Контроллер, который сам управляет бассейном</h1>
+      <p class="lead">Ставится в щит техпомещения и ведёт фильтрацию, нагрев, долив и химию. Насос фильтрации бережёт от сухого хода и перегрузки, а с модулем связи весь бассейн видно в телефоне.</p>
+      <div class="btn-row">
+        <a class="btn btn--l" href="#zayavka">Запросить цену</a>
+        <a class="btn btn--l btn--ghost hero-more" href="#umeet">Что он умеет <svg class="arr arr--down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+      </div>
+    </div>
+    <div class="stage" data-stage="hero" data-glow>
+      <img class="poster" src="/akvas-site/assets/img/hero-poster.webp" width="992" height="717" alt="Контроллер Aquaservice PRO Cl в щите IP40 с прозрачной дверцей: контроллер, модуль связи, модули pH и Redox на DIN-рейке" fetchpriority="high">
+      <canvas aria-hidden="true"></canvas>
+      
+<div class="now" data-anim role="img" aria-label="Пример экрана приложения. Бассейн 1 на связи. Вода 28,1 °C, нагрев по расписанию. pH 7,20, Redox 640 мВ. Фильтрация: запущена, авто">
+  <span class="push-tag badge">Пример экрана</span>
+  <span class="now-h"><b>Бассейн 1</b><span><i class="dot"></i>на связи</span></span>
+  <span class="now-ro">
+    <span class="now-w"><small>Вода</small><b>28,1<small> °C</small></b><small>нагрев по расписанию</small></span>
+    <span><small>pH</small><b>7,20</b></span>
+    <span><small>Redox</small><b>640<small> мВ</small></b></span>
+  </span>
+  <span class="now-st"><i class="dot"></i>Фильтрация: запущена, авто</span>
+</div>
+      <p class="stage-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span>Версия PRO Cl в щите IP40. Щит — опция, контроллер продаём и без него.<span class="stage-note-x"> Модель можно покрутить.</span></span></p>
+    </div>
+  </div>
+  <div class="container">
+    <ul class="hero-facts"><li><b>Вода и химия</b><span>долив и дозация без ручных замеров</span></li><li><b>Защита оборудования</b><span>насосы и техпомещение под присмотром</span></li><li><b>Программа уже внутри</b><span>режимы задаются в меню</span></li><li><b>Бассейн в телефоне</b><span>параметры и уведомления в приложении</span></li></ul>
+  </div>
+</section>
+<section class="section section--tile" id="umeet">
+  <div class="container">
+    <div class="head head--split">
+      <div><p class="label">Что он делает</p><h2>Что контроллер делает за вас</h2></div>
+      <p class="lead">Всё оборудование на схеме подключено к контроллеру. Нажмите на узел: покажем, что контроллер делает с ним без вас и в какой версии.</p>
+    </div>
+    <div class="map" data-map data-open="1">
+      <div class="map-img rv-ph" data-glow>
+        <picture><source media="(max-width: 1023px)" srcset="/akvas-site/assets/img/photo/skhema-m-600.webp 600w, /akvas-site/assets/img/photo/skhema-m-1200.webp 1200w" sizes="100vw" width="1200" height="1000"><img src="/akvas-site/assets/img/photo/skhema-2000.webp" srcset="/akvas-site/assets/img/photo/skhema-1000.webp 1000w, /akvas-site/assets/img/photo/skhema-2000.webp 2000w" sizes="(max-width: 1440px) 100vw, 1312px" width="2000" height="1125" alt="Схема: бассейн, техпомещение с насосом, фильтром, теплообменником, канистрами химии и щитом с Aquaservice, сауна за стеной" loading="lazy" decoding="async"></picture>
+        <button class="hs hs--main" type="button" style="--x:76.4%;--y:45.8%;--mx:71.8%;--my:43.4%" data-n="1" aria-expanded="false" aria-controls="hs0" aria-label="Контроллер Aquaservice"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:73.5%;--y:63.7%;--mx:64.7%;--my:62.9%" data-n="2" aria-expanded="false" aria-controls="hs1" aria-label="Фильтрация"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:68.5%;--y:45.9%;--mx:56.8%;--my:43.6%" data-n="3" aria-expanded="false" aria-controls="hs2" aria-label="Нагрев"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:42.3%;--y:44.4%;--mx:14%;--my:42.9%" data-n="4" aria-expanded="false" aria-controls="hs3" aria-label="Долив"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:79.7%;--y:64%;--mx:74.9%;--my:62.9%" data-n="5" aria-expanded="false" aria-controls="hs4" aria-label="Химия воды"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:56%;--y:42%;--mx:36.1%;--my:43.7%" data-n="6" aria-expanded="false" aria-controls="hs5" aria-label="Аттракцион"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:52.7%;--y:36.4%;--mx:31.6%;--my:33.8%" data-n="7" aria-expanded="false" aria-controls="hs6" aria-label="Кнопка у бортика"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:76.2%;--y:80.6%;--mx:68.4%;--my:81.8%" data-n="8" aria-expanded="false" aria-controls="hs7" aria-label="Техпомещение и дренаж"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button><button class="hs" type="button" style="--x:80.3%;--y:31%;--mx:75.6%;--my:27.1%" data-n="9" aria-expanded="false" aria-controls="hs8" aria-label="Сауна и другое"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button>
+      </div>
+      <div class="hs-card" id="hs0" role="dialog" aria-label="Контроллер Aquaservice"><h4>Контроллер Aquaservice</h4><p>Стоит в щите техпомещения. Режимы и расписания для всех узлов задаются в одном меню.</p></div><div class="hs-card" id="hs1" role="dialog" aria-label="Фильтрация"><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span><h4>Фильтрация</h4><p>Насос гоняет воду через фильтр постоянно или по расписанию. Контроллер знает, какой ток у насоса в норме. Если ток упал, насос качает воздух, а если вырос, насос перегружен. Тогда контроллер остановит его, пока тот цел, а с модулем связи ещё и сообщит вам.</p></div><div class="hs-card" id="hs2" role="dialog" aria-label="Нагрев"><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span><h4>Нагрев</h4><p>Вы задаёте температуру воды, и контроллер её держит: круглосуточно или по недельному расписанию. С расписанием вода нагреется как раз к вашему приезду.</p></div><div class="hs-card" id="hs3" role="dialog" aria-label="Долив"><span class="tiers"><span class="badge off">Aquaservice</span><span class="badge badge--water">Plus</span><span class="badge badge--water">PRO</span><span class="badge badge--water">PRO Cl</span></span><h4>Долив</h4><p>Вода уходит с испарением и при промывке фильтра. Контроллер доливает её сам по датчику уровня воды. Если датчика нет, следит за уровнем по сухому ходу насоса и доливает циклами. Набирается вода слишком долго — контроллер поднимет аварию «Время доливки превышено».</p></div><div class="hs-card" id="hs4" role="dialog" aria-label="Химия воды"><span class="tiers"><span class="badge off">Aquaservice</span><span class="badge off">Plus</span><span class="badge badge--water">PRO</span><span class="badge badge--water">PRO Cl</span></span><h4>Химия воды</h4><p>Какой pH и Redox держать, решаете вы. Контроллер сам измеряет воду и дозирует гипохлорит натрия и pH-минус или pH-плюс, коагулянт по расписанию. Ежедневные замеры вручную не нужны. В PRO Cl ещё и прямое измерение хлора.</p></div><div class="hs-card" id="hs5" role="dialog" aria-label="Аттракцион"><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span><h4>Аттракцион</h4><p>Противоток, водопад, гейзер. С датчиком тока мотор защищён от сухого хода и перегрузки так же, как насос фильтрации. Датчик ставим по просьбе.</p></div><div class="hs-card" id="hs6" role="dialog" aria-label="Кнопка у бортика"><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span><h4>Кнопка у бортика</h4><p>Пьезокнопка включает аттракцион прямо из воды, в техпомещение идти не нужно. Работает с любой версией, кнопку можно поставить свою или взять нашу.</p></div><div class="hs-card" id="hs7" role="dialog" aria-label="Техпомещение и дренаж"><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span><h4>Техпомещение и дренаж</h4><p>Датчик воды на полу и поплавок в приямке. Появилась вода в приямке — контроллер аварийно отключает всё оборудование, включает дренажный насос и поднимает аварию, с модулем связи она сразу приходит вам. При сухом приямке контроллер периодически прокручивает вал дренажного насоса, чтобы он не закис.</p></div><div class="hs-card" id="hs8" role="dialog" aria-label="Сауна и другое"><span class="tiers"><span class="badge badge--water">Aquaservice</span><span class="badge badge--water">Plus</span><span class="badge off">PRO</span><span class="badge off">PRO Cl</span></span><h4>Сауна и другое</h4><p>Сауну или другое устройство можно включить с телефона по дороге домой. Таких выходов в Aquaservice один, в Plus три. Ещё в Aquaservice 6 входов следят за сторонним оборудованием: сработала пожарная сигнализация, котёл выдал ошибку, открылись ворота. С модулем связи всё это видно в приложении.</p></div>
+      <p class="map-hint">Иллюстрация. Синяя точка обозначает контроллер, белые точки показывают узлы, которыми он управляет.</p>
+      <ol class="map-list"><li class="main"><button class="ml-h" type="button" data-i="0" aria-controls="hs0" aria-pressed="false"><i>1</i><b>Контроллер Aquaservice</b></button><p>Стоит в щите техпомещения. Режимы и расписания для всех узлов задаются в одном меню.</p></li><li><button class="ml-h" type="button" data-i="1" aria-controls="hs1" aria-pressed="false"><i>2</i><b>Фильтрация</b></button><p>Насос гоняет воду через фильтр постоянно или по расписанию. Контроллер знает, какой ток у насоса в норме. Если ток упал, насос качает воздух, а если вырос, насос перегружен. Тогда контроллер остановит его, пока тот цел, а с модулем связи ещё и сообщит вам.</p><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span></li><li><button class="ml-h" type="button" data-i="2" aria-controls="hs2" aria-pressed="false"><i>3</i><b>Нагрев</b></button><p>Вы задаёте температуру воды, и контроллер её держит: круглосуточно или по недельному расписанию. С расписанием вода нагреется как раз к вашему приезду.</p><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span></li><li><button class="ml-h" type="button" data-i="3" aria-controls="hs3" aria-pressed="false"><i>4</i><b>Долив</b></button><p>Вода уходит с испарением и при промывке фильтра. Контроллер доливает её сам по датчику уровня воды. Если датчика нет, следит за уровнем по сухому ходу насоса и доливает циклами. Набирается вода слишком долго — контроллер поднимет аварию «Время доливки превышено».</p><span class="tiers"><span class="badge off">Aquaservice</span><span class="badge badge--water">Plus</span><span class="badge badge--water">PRO</span><span class="badge badge--water">PRO Cl</span></span></li><li><button class="ml-h" type="button" data-i="4" aria-controls="hs4" aria-pressed="false"><i>5</i><b>Химия воды</b></button><p>Какой pH и Redox держать, решаете вы. Контроллер сам измеряет воду и дозирует гипохлорит натрия и pH-минус или pH-плюс, коагулянт по расписанию. Ежедневные замеры вручную не нужны. В PRO Cl ещё и прямое измерение хлора.</p><span class="tiers"><span class="badge off">Aquaservice</span><span class="badge off">Plus</span><span class="badge badge--water">PRO</span><span class="badge badge--water">PRO Cl</span></span></li><li><button class="ml-h" type="button" data-i="5" aria-controls="hs5" aria-pressed="false"><i>6</i><b>Аттракцион</b></button><p>Противоток, водопад, гейзер. С датчиком тока мотор защищён от сухого хода и перегрузки так же, как насос фильтрации. Датчик ставим по просьбе.</p><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span></li><li><button class="ml-h" type="button" data-i="6" aria-controls="hs6" aria-pressed="false"><i>7</i><b>Кнопка у бортика</b></button><p>Пьезокнопка включает аттракцион прямо из воды, в техпомещение идти не нужно. Работает с любой версией, кнопку можно поставить свою или взять нашу.</p><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span></li><li><button class="ml-h" type="button" data-i="7" aria-controls="hs7" aria-pressed="false"><i>8</i><b>Техпомещение и дренаж</b></button><p>Датчик воды на полу и поплавок в приямке. Появилась вода в приямке — контроллер аварийно отключает всё оборудование, включает дренажный насос и поднимает аварию, с модулем связи она сразу приходит вам. При сухом приямке контроллер периодически прокручивает вал дренажного насоса, чтобы он не закис.</p><span class="tiers"><span class="badge badge--water">Во всех версиях</span></span></li><li><button class="ml-h" type="button" data-i="8" aria-controls="hs8" aria-pressed="false"><i>9</i><b>Сауна и другое</b></button><p>Сауну или другое устройство можно включить с телефона по дороге домой. Таких выходов в Aquaservice один, в Plus три. Ещё в Aquaservice 6 входов следят за сторонним оборудованием: сработала пожарная сигнализация, котёл выдал ошибку, открылись ворота. С модулем связи всё это видно в приложении.</p><span class="tiers"><span class="badge badge--water">Aquaservice</span><span class="badge badge--water">Plus</span><span class="badge off">PRO</span><span class="badge off">PRO Cl</span></span></li></ol>
+    </div>
+    <div class="map-extra rv">
+      <div class="map-extra-h"><span class="badge badge--water">с Plus</span><h3>Долив и без датчика уровня</h3></div>
+      <p>Датчик в скиммер не заложили? Контроллер следит за уровнем сам: насос гонит воду через скиммер, при сухом ходе контроллер доливает воду заданное время и снова запускает насос. Если ход опять сухой, доливает ещё. Наша разработка.</p>
+    </div>
+    <div class="btn-row map-cta"><a class="btn" href="#versii">Какая версия нужна вашему бассейну <svg class="arr arr--down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></div>
+  </div>
+</section>
+<section class="section" id="prilozhenie">
+  <div class="container">
+  <div class="panel app" data-glow="off">
+    <div class="app-head">
+      <div>
+        <p class="label">Приложение</p>
+        <h2>Бассейн у вас в телефоне</h2>
+        <p class="lead">С модулем связи контроллер передаёт данные в приложение, открыть его можно в телефоне или в браузере. Нагрев включаете и режимы меняете оттуда же, хоть с работы.</p>
+      </div>
+      <ul class="app-facts">
+        <li>Температура воды, pH, Redox и работа насосов</li>
+        <li>Включение оборудования и смена режимов <span>· с телефона</span></li>
+        <li>Журнал и графики <span>· видно, как вода вела себя ночью</span></li>
+        <li>Аварии <span>· в приложение на телефон и ПК</span></li>
+        <li>Пропала связь <span>· контроллер работает дальше, а в приложении объект помечен «Прибор не на связи»</span></li>
+      </ul>
+    </div>
+    <div class="phones app-row" data-rail>
+      <figure class="rv"><div class="phone" aria-hidden="true"><div class="scr">
+  <div class="scr-h"><b>Объекты</b></div>
+  <div class="scr-card scr-obj scr-obj--ok"><b>Бассейн 1</b><span>28,1 °C<i class="dot dot--ok"></i></span><small>ФОК, переливной</small></div><div class="scr-card scr-obj scr-obj--alarm"><b>Бассейн 2</b><span>авария<i class="dot dot--alarm"></i></span><small>частный, скиммерный</small></div><div class="scr-card scr-obj scr-obj--ok"><b>Бассейн 3</b><span>27,4 °C<i class="dot dot--ok"></i></span><small>частный, переливной</small></div><div class="scr-card scr-obj scr-obj--ok"><b>Бассейн 4</b><span>26,9 °C<i class="dot dot--ok"></i></span><small>школа, переливной</small></div><div class="scr-card scr-obj scr-obj--warn"><b>Бассейн 5</b><span>не на связи<i class="dot dot--warn"></i></span><small>частный, скиммерный</small></div></div></div><figcaption>Все объекты одним списком</figcaption></figure>
+      <figure class="rv rv-d1"><div class="phone" aria-hidden="true"><div class="scr">
+  <div class="scr-h"><b>Бассейн 1</b><span>текущие данные</span></div>
+  <p class="scr-note">Данные получены 12:46</p>
+  <div class="scr-card">
+    <div class="scr-row"><b>Фильтрация</b><span class="scr-st">Запущена · Авто</span></div>
+    <div class="scr-val"><b class="scr-n" data-count="2,6" data-from="2,1">2,6</b><small>А, ток насоса</small></div>
+    <div class="gauge" data-draw style="--lo:60%;--hi:77.5%;--at:65%"><span class="gauge-z"></span><span class="gauge-m"><i></i></span></div>
+    <div class="scr-row scr-mm"><small>Мин. 2,4 А · Макс. 3,1 А</small><small>Авария насоса: нет</small></div>
+  </div>
+  <div class="scr-2">
+    <div class="scr-card"><small>pH</small><b class="scr-n" data-count="7,20" data-from="7,12">7,20</b><small>уставка 7,2</small></div>
+    <div class="scr-card"><small>Redox</small><b class="scr-n"><span data-count="640" data-from="600">640</span><small> мВ</small></b><small>уставка 620–645</small></div>
+  </div>
+  <div class="scr-card">
+    <div class="scr-row"><span>Нагрев<small>по расписанию · уставка 28,0 °C</small></span><b class="scr-t">28,1 °C</b></div>
+  </div>
+  <div class="scr-card">
+    <div class="scr-row"><span>Противоток<small>выключен</small></span><i class="tg"></i></div><div class="scr-row"><span>Ручной долив<small>выключен</small></span><i class="tg"></i></div>
+  </div></div></div><figcaption>Текущие данные бассейна</figcaption></figure>
+      <figure class="rv rv-d2"><div class="phone" aria-hidden="true"><div class="scr">
+  <div class="scr-h"><b>Графики</b></div>
+  <div class="scr-seg"><span class="on">pH</span><span>Redox</span><span>t °C</span></div>
+  <div class="scr-card scr-ph" data-draw>
+    <div class="scr-row"><small>pH сейчас</small><span class="scr-st">в норме</span></div>
+    <div class="scr-val"><b class="scr-n" data-count="7,20" data-from="7,12">7,20</b><small>уставка 7,2</small></div>
+    <svg class="scr-chart" viewBox="0 0 184 170" width="184" height="170">
+    <path class="ph-grid" d="M0 8H160M0 150H160M13.3 8V150M66.7 8V150M120 8V150"/>
+    <path class="ph-area" d="M3 79L3.3 79L3.6 79L4 79L4.3 79L4.6 76.9L4.9 73.3L5.2 74L5.6 78.3L5.9 79L6.2 79L6.5 79L6.8 77.6L7.2 74.7L7.5 73.3L7.8 74.7L8.1 78.3L8.4 78.3L8.8 78.3L9.1 76.2L9.4 73.3L9.7 73.3L10 75.4L10.4 78.3L10.7 79L11 79L11.3 79.7L11.6 79.7L12 82.5L12.3 83.3L12.6 81.1L12.9 79L13.2 79L13.6 79L13.9 79L14.2 79L14.5 79L14.8 78.3L15.2 75.4L15.5 74.7L15.8 77.6L16.1 78.3L16.4 79L16.8 78.3L17.1 77.6L17.4 74.7L17.7 73.3L18 76.9L18.4 78.3L18.7 79L19 81.1L19.3 83.3L19.6 84L20 81.1L20.3 79.7L20.6 81.1L20.9 86.1L21.2 86.1L21.6 86.1L21.9 86.1L22.2 86.1L22.5 82.5L22.8 82.5L23.2 86.1L23.5 86.1L23.8 86.1L24.1 86.1L24.4 84L24.8 82.5L25.1 85.4L25.4 86.1L25.7 86.1L26 86.1L26.4 86.1L26.7 86.1L27 86.1L27.3 86.1L27.6 86.1L28 86.1L28.3 86.1L28.6 86.1L28.9 86.1L29.2 86.1L29.6 86.1L29.9 86.1L30.2 86.1L30.5 86.1L30.8 86.8L31.2 92.5L31.5 93.2L31.8 93.2L32.1 93.2L32.4 92.5L32.8 93.2L33.1 93.2L33.4 93.2L33.7 93.2L34 93.9L34.4 98.2L34.7 98.2L35 95.3L35.3 93.9L35.6 93.2L36 93.2L36.3 93.2L36.6 93.2L36.9 93.2L37.2 93.2L37.6 93.2L37.9 93.2L38.2 93.2L38.5 93.2L38.8 93.2L39.2 93.2L39.5 93.2L39.8 93.9L40.1 93.9L40.4 98.2L40.8 99.6L41.1 100.3L41.4 99.6L41.7 98.9L42 93.9L42.4 93.2L42.7 93.2L43 93.2L43.3 93.9L43.6 98.9L44 98.9L44.3 99.6L44.6 98.2L44.9 95.3L45.2 96.7L45.6 98.2L45.9 95.3L46.2 87.5L46.5 79.7L46.8 79L47.2 81.1L47.5 86.1L47.8 85.4L48.1 86.1L48.4 85.4L48.8 81.8L49.1 80.4L49.4 85.4L49.7 86.1L50 86.1L50.4 86.1L50.7 86.1L51 86.1L51.3 86.1L51.6 86.1L52 86.1L52.3 86.1L52.6 86.1L52.9 86.1L53.2 86.1L53.6 86.1L53.9 86.1L54.2 86.1L54.5 85.4L54.8 85.4L55.2 81.8L55.5 84.7L55.8 86.1L56.1 86.1L56.4 86.1L56.8 86.1L57.1 86.1L57.4 86.1L57.7 86.1L58 86.1L58.4 86.1L58.7 84.7L59 81.1L59.3 83.3L59.6 85.4L60 86.1L60.3 86.1L60.6 86.1L60.9 83.3L61.2 81.8L61.6 84L61.9 82.5L62.2 81.1L62.5 84L62.8 82.5L63.2 79.7L63.5 79.7L63.8 79.7L64.1 81.1L64.4 82.5L64.8 81.1L65.1 83.3L65.4 84L65.7 81.8L66 79.7L66.4 79L66.7 79L67 84.7L67.3 84.7L67.6 84L68 81.8L68.3 80.4L68.6 83.3L68.9 84.7L69.2 82.5L69.6 80.4L69.9 82.5L70.2 84L70.5 84L70.8 82.5L71.2 84L71.5 81.8L71.8 79L72.1 79.7L72.4 82.5L72.8 84.7L73.1 86.1L73.4 86.1L73.7 86.1L74 86.1L74.4 86.1L74.7 86.1L75 86.1L75.3 86.1L75.6 85.4L76 81.8L76.3 82.5L76.6 84.7L76.9 83.3L77.2 80.4L77.6 79.7L77.9 81.8L78.2 84.7L78.5 84L78.8 81.8L79.2 80.4L79.5 82.5L79.8 84L80.1 81.1L80.4 81.1L80.8 85.4L81.1 86.1L81.4 86.1L81.7 86.1L82 86.8L82.4 86.8L82.7 91.1L83 91.8L83.3 89.7L83.6 87.5L84 88.9L84.3 91.1L84.6 88.9L84.9 88.9L85.2 90.4L85.6 89.7L85.9 92.5L86.2 93.2L86.5 93.2L86.8 93.2L87.2 93.2L87.5 93.9L87.8 99.6L88.1 99.6L88.4 99.6L88.8 97.5L89.1 94.6L89.4 96L89.7 98.2L90 96.7L90.4 94.6L90.7 95.3L91 98.9L91.3 100.3L91.6 99.6L92 98.9L92.3 96.7L92.6 96.7L92.9 96.7L93.2 93.9L93.6 93.9L93.9 93.9L94.2 96L94.5 97.5L94.8 95.3L95.2 95.3L95.5 98.2L95.8 99.6L96.1 100.3L96.4 100.3L96.8 100.3L97.1 100.3L97.4 100.3L97.7 100.3L98 100.3L98.4 100.3L98.7 100.3L99 100.3L99.3 96L99.6 90.4L100 87.5L100.3 89.7L100.6 91.1L100.9 88.9L101.2 86.1L101.6 86.1L101.9 85.4L102.2 86.1L102.5 79L102.8 79.7L103.2 81.8L103.5 85.4L103.8 85.4L104.1 85.4L104.4 84.7L104.8 81.8L105.1 83.3L105.4 84.7L105.7 85.4L106 82.5L106.4 82.5L106.7 84L107 82.5L107.3 79L107.6 79L108 79L108.3 79L108.6 79L108.9 79.7L109.2 79.7L109.6 82.5L109.9 83.3L110.2 81.1L110.5 79L110.8 79L111.2 79L111.5 79L111.8 79L112.1 79L112.4 79L112.8 79L113.1 79L113.4 79L113.7 79L114 76.9L114.4 74L114.7 75.4L115 76.2L115.3 74.7L115.6 76.9L116 78.3L116.3 79L116.6 77.6L116.9 71.9L117.2 71.9L117.5 71.9L117.9 71.9L118.2 71.9L118.5 75.4L118.8 76.2L119.1 73.3L119.5 73.3L119.8 75.4L120.1 76.9L120.4 75.4L120.7 76.2L121.1 76.9L121.4 71.9L121.7 71.9L122 71.9L122.3 71.9L122.7 71.9L123 71.9L123.3 71.9L123.6 77.6L123.9 79L124.3 78.3L124.6 73.3L124.9 72.6L125.2 72.6L125.5 73.3L125.9 76.9L126.2 76.9L126.5 72.6L126.8 71.9L127.1 73.3L127.5 74.7L127.8 78.3L128.1 79L128.4 79L128.7 79L129.1 79L129.4 79L129.7 79L130 79L130.3 79L130.7 79L131 79.7L131.3 82.5L131.6 83.3L131.9 84L132.3 80.4L132.6 80.4L132.9 81.8L133.2 84.7L133.5 84L133.9 81.1L134.2 81.1L134.5 83.3L134.8 81.8L135.1 82.5L135.5 84L135.8 82.5L136.1 81.1L136.4 85.4L136.7 86.1L137.1 86.1L137.4 86.1L137.7 86.1L138 86.1L138.3 86.8L138.7 88.2L139 91.1L139.3 90.4L139.6 88.2L139.9 91.1L140.3 92.5L140.6 93.2L140.9 93.2L141.2 93.2L141.5 93.2L141.9 92.5L142.2 88.2L142.5 87.5L142.8 89.7L143.1 89.7L143.5 87.5L143.8 89.7L144.1 92.5L144.4 93.2L144.7 92.5L145.1 91.1L145.4 87.5L145.7 88.9L146 91.8L146.3 93.2L146.7 93.2L147 93.2L147.3 93.2L147.6 93.2L147.9 93.2L148.3 93.2L148.6 93.2L148.9 93.2L149.2 93.2L149.5 93.2L149.9 93.2L150.2 93.2L150.5 93.2L150.8 93.2L151.1 93.2L151.5 93.2L151.8 93.9L152.1 96L152.4 96.7L152.7 93.2L153.1 85.4L153.4 79L153.7 79L154 81.1L154.3 84L154.6 82.5L155 78.3L155.3 76.2L155.3 150L3 150Z"/>
+    <path class="ph-set" d="M0 79H160"/>
+    <path class="ph-line" d="M3 79L3.3 79L3.6 79L4 79L4.3 79L4.6 76.9L4.9 73.3L5.2 74L5.6 78.3L5.9 79L6.2 79L6.5 79L6.8 77.6L7.2 74.7L7.5 73.3L7.8 74.7L8.1 78.3L8.4 78.3L8.8 78.3L9.1 76.2L9.4 73.3L9.7 73.3L10 75.4L10.4 78.3L10.7 79L11 79L11.3 79.7L11.6 79.7L12 82.5L12.3 83.3L12.6 81.1L12.9 79L13.2 79L13.6 79L13.9 79L14.2 79L14.5 79L14.8 78.3L15.2 75.4L15.5 74.7L15.8 77.6L16.1 78.3L16.4 79L16.8 78.3L17.1 77.6L17.4 74.7L17.7 73.3L18 76.9L18.4 78.3L18.7 79L19 81.1L19.3 83.3L19.6 84L20 81.1L20.3 79.7L20.6 81.1L20.9 86.1L21.2 86.1L21.6 86.1L21.9 86.1L22.2 86.1L22.5 82.5L22.8 82.5L23.2 86.1L23.5 86.1L23.8 86.1L24.1 86.1L24.4 84L24.8 82.5L25.1 85.4L25.4 86.1L25.7 86.1L26 86.1L26.4 86.1L26.7 86.1L27 86.1L27.3 86.1L27.6 86.1L28 86.1L28.3 86.1L28.6 86.1L28.9 86.1L29.2 86.1L29.6 86.1L29.9 86.1L30.2 86.1L30.5 86.1L30.8 86.8L31.2 92.5L31.5 93.2L31.8 93.2L32.1 93.2L32.4 92.5L32.8 93.2L33.1 93.2L33.4 93.2L33.7 93.2L34 93.9L34.4 98.2L34.7 98.2L35 95.3L35.3 93.9L35.6 93.2L36 93.2L36.3 93.2L36.6 93.2L36.9 93.2L37.2 93.2L37.6 93.2L37.9 93.2L38.2 93.2L38.5 93.2L38.8 93.2L39.2 93.2L39.5 93.2L39.8 93.9L40.1 93.9L40.4 98.2L40.8 99.6L41.1 100.3L41.4 99.6L41.7 98.9L42 93.9L42.4 93.2L42.7 93.2L43 93.2L43.3 93.9L43.6 98.9L44 98.9L44.3 99.6L44.6 98.2L44.9 95.3L45.2 96.7L45.6 98.2L45.9 95.3L46.2 87.5L46.5 79.7L46.8 79L47.2 81.1L47.5 86.1L47.8 85.4L48.1 86.1L48.4 85.4L48.8 81.8L49.1 80.4L49.4 85.4L49.7 86.1L50 86.1L50.4 86.1L50.7 86.1L51 86.1L51.3 86.1L51.6 86.1L52 86.1L52.3 86.1L52.6 86.1L52.9 86.1L53.2 86.1L53.6 86.1L53.9 86.1L54.2 86.1L54.5 85.4L54.8 85.4L55.2 81.8L55.5 84.7L55.8 86.1L56.1 86.1L56.4 86.1L56.8 86.1L57.1 86.1L57.4 86.1L57.7 86.1L58 86.1L58.4 86.1L58.7 84.7L59 81.1L59.3 83.3L59.6 85.4L60 86.1L60.3 86.1L60.6 86.1L60.9 83.3L61.2 81.8L61.6 84L61.9 82.5L62.2 81.1L62.5 84L62.8 82.5L63.2 79.7L63.5 79.7L63.8 79.7L64.1 81.1L64.4 82.5L64.8 81.1L65.1 83.3L65.4 84L65.7 81.8L66 79.7L66.4 79L66.7 79L67 84.7L67.3 84.7L67.6 84L68 81.8L68.3 80.4L68.6 83.3L68.9 84.7L69.2 82.5L69.6 80.4L69.9 82.5L70.2 84L70.5 84L70.8 82.5L71.2 84L71.5 81.8L71.8 79L72.1 79.7L72.4 82.5L72.8 84.7L73.1 86.1L73.4 86.1L73.7 86.1L74 86.1L74.4 86.1L74.7 86.1L75 86.1L75.3 86.1L75.6 85.4L76 81.8L76.3 82.5L76.6 84.7L76.9 83.3L77.2 80.4L77.6 79.7L77.9 81.8L78.2 84.7L78.5 84L78.8 81.8L79.2 80.4L79.5 82.5L79.8 84L80.1 81.1L80.4 81.1L80.8 85.4L81.1 86.1L81.4 86.1L81.7 86.1L82 86.8L82.4 86.8L82.7 91.1L83 91.8L83.3 89.7L83.6 87.5L84 88.9L84.3 91.1L84.6 88.9L84.9 88.9L85.2 90.4L85.6 89.7L85.9 92.5L86.2 93.2L86.5 93.2L86.8 93.2L87.2 93.2L87.5 93.9L87.8 99.6L88.1 99.6L88.4 99.6L88.8 97.5L89.1 94.6L89.4 96L89.7 98.2L90 96.7L90.4 94.6L90.7 95.3L91 98.9L91.3 100.3L91.6 99.6L92 98.9L92.3 96.7L92.6 96.7L92.9 96.7L93.2 93.9L93.6 93.9L93.9 93.9L94.2 96L94.5 97.5L94.8 95.3L95.2 95.3L95.5 98.2L95.8 99.6L96.1 100.3L96.4 100.3L96.8 100.3L97.1 100.3L97.4 100.3L97.7 100.3L98 100.3L98.4 100.3L98.7 100.3L99 100.3L99.3 96L99.6 90.4L100 87.5L100.3 89.7L100.6 91.1L100.9 88.9L101.2 86.1L101.6 86.1L101.9 85.4L102.2 86.1L102.5 79L102.8 79.7L103.2 81.8L103.5 85.4L103.8 85.4L104.1 85.4L104.4 84.7L104.8 81.8L105.1 83.3L105.4 84.7L105.7 85.4L106 82.5L106.4 82.5L106.7 84L107 82.5L107.3 79L107.6 79L108 79L108.3 79L108.6 79L108.9 79.7L109.2 79.7L109.6 82.5L109.9 83.3L110.2 81.1L110.5 79L110.8 79L111.2 79L111.5 79L111.8 79L112.1 79L112.4 79L112.8 79L113.1 79L113.4 79L113.7 79L114 76.9L114.4 74L114.7 75.4L115 76.2L115.3 74.7L115.6 76.9L116 78.3L116.3 79L116.6 77.6L116.9 71.9L117.2 71.9L117.5 71.9L117.9 71.9L118.2 71.9L118.5 75.4L118.8 76.2L119.1 73.3L119.5 73.3L119.8 75.4L120.1 76.9L120.4 75.4L120.7 76.2L121.1 76.9L121.4 71.9L121.7 71.9L122 71.9L122.3 71.9L122.7 71.9L123 71.9L123.3 71.9L123.6 77.6L123.9 79L124.3 78.3L124.6 73.3L124.9 72.6L125.2 72.6L125.5 73.3L125.9 76.9L126.2 76.9L126.5 72.6L126.8 71.9L127.1 73.3L127.5 74.7L127.8 78.3L128.1 79L128.4 79L128.7 79L129.1 79L129.4 79L129.7 79L130 79L130.3 79L130.7 79L131 79.7L131.3 82.5L131.6 83.3L131.9 84L132.3 80.4L132.6 80.4L132.9 81.8L133.2 84.7L133.5 84L133.9 81.1L134.2 81.1L134.5 83.3L134.8 81.8L135.1 82.5L135.5 84L135.8 82.5L136.1 81.1L136.4 85.4L136.7 86.1L137.1 86.1L137.4 86.1L137.7 86.1L138 86.1L138.3 86.8L138.7 88.2L139 91.1L139.3 90.4L139.6 88.2L139.9 91.1L140.3 92.5L140.6 93.2L140.9 93.2L141.2 93.2L141.5 93.2L141.9 92.5L142.2 88.2L142.5 87.5L142.8 89.7L143.1 89.7L143.5 87.5L143.8 89.7L144.1 92.5L144.4 93.2L144.7 92.5L145.1 91.1L145.4 87.5L145.7 88.9L146 91.8L146.3 93.2L146.7 93.2L147 93.2L147.3 93.2L147.6 93.2L147.9 93.2L148.3 93.2L148.6 93.2L148.9 93.2L149.2 93.2L149.5 93.2L149.9 93.2L150.2 93.2L150.5 93.2L150.8 93.2L151.1 93.2L151.5 93.2L151.8 93.9L152.1 96L152.4 96.7L152.7 93.2L153.1 85.4L153.4 79L153.7 79L154 81.1L154.3 84L154.6 82.5L155 78.3L155.3 76.2" pathLength="1"/>
+    <text x="165" y="11">7,3</text><text x="165" y="82">7,2</text><text x="165" y="153">7,1</text>
+    <text x="13.3" y="166" text-anchor="middle">02:00</text><text x="66.7" y="166" text-anchor="middle">06:00</text><text x="120" y="166" text-anchor="middle">10:00</text>
+  </svg>
+    <div class="scr-row scr-mm"><small>мин 7,17</small><small>макс 7,21</small></div>
+  </div></div></div><figcaption>pH на одном из объектов с часу ночи до обеда. Задано 7,2, вода держится от 7,17 до 7,21</figcaption></figure>
+      <figure class="rv rv-d3"><div class="phone" aria-hidden="true"><div class="scr">
+  <div class="scr-h"><b>Аварии</b><span>все объекты</span></div>
+  <div class="scr-card scr-hist"><div class="scr-hi scr-hi--on"><b>Время доливки превышено</b><span>Бассейн 2</span><small>22.12, 12:28</small></div><div class="scr-hi scr-hi--on"><b>Прибор не на связи</b><span>Бассейн 5</span><small>20.12, 10:27</small></div><div class="scr-hi"><b>Прибор не на связи</b><span>Бассейн 3</span><small>14.12, 03:12</small></div><div class="scr-hi"><b>Время доливки превышено</b><span>Бассейн 1</span><small>09.12, 18:05</small></div><div class="scr-hi"><b>Прибор не на связи</b><span>Бассейн 4</span><small>02.12, 22:40</small></div></div>
+  <p class="scr-note scr-note--end">Аварии приходят в приложение на телефон и ПК</p></div></div><figcaption>Аварии по всем объектам</figcaption></figure>
+    </div>
+    <p class="app-note">Пример экрана. Разделы и тексты аварий взяты из приложения, график pH построен по данным с объекта.</p>
+  </div>
+  </div>
+</section>
+<section class="section" id="versii">
+  <div class="container">
+    <div class="head head--split">
+      <div><p class="label">Версии</p><h2>Выберите, сколько контроллер возьмёт на себя</h2></div>
+      <p class="lead">Во всех четырёх версиях программа Aquaservice и одно меню. Чем старше версия, тем больше контроллер делает сам. Модуль связи и щит IP40/IP54 подходят к любой, выносной монитор — к PRO и PRO Cl.</p>
+    </div>
+    <div class="tiers-grid" data-rail>
+<article class="tier rv">
+  <div class="tier-scene"><img src="/akvas-site/assets/img/blok-aquaservice.webp" width="835" height="473" style="--w:1.000" alt="Aquaservice в щите IP40 на 18 модулей" loading="lazy"></div>
+  <span class="badge badge--water">Насосы и техпомещение</span>
+  <h3>Aquaservice</h3>
+  <p class="tier-sub">Фильтрация постоянно или по расписанию, нагрев, защита насоса и техпомещения. Выход на сауну или другое устройство и 6 входов контроля: входы есть только в этой версии. Для бассейна, где долив и химию делают вручную.</p>
+  <ul class="tier-list">
+    <li><span>Фильтрация и нагрев: постоянно или по расписанию</span><i class="yes" aria-label="есть"></i></li><li><span>Защита насоса фильтрации от сухого хода</span><i class="yes" aria-label="есть"></i></li><li><span>Затопление: отключит оборудование, включит дренаж</span><i class="yes" aria-label="есть"></i></li><li class="no"><span>Долив: по датчику уровня воды или без него</span><i class="no-mark" aria-label="нет"></i></li><li class="no"><span>Измерение и дозация pH и Redox</span><i class="no-mark" aria-label="нет"></i></li><li class="no"><span>Прямое измерение хлора</span><i class="no-mark" aria-label="нет"></i></li>
+  </ul>
+  <p class="tier-price">Цена по запросу</p>
+  <div class="tier-foot"><a class="btn" href="#zayavka" data-tier="Aquaservice">Запросить цену</a><a class="link-arrow" href="/akvas-site/bloki#aquaservice">Подробнее <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+</article>
+<article class="tier rv rv-d1">
+  <div class="tier-scene"><img src="/akvas-site/assets/img/blok-plus.webp" width="835" height="473" style="--w:1.000" alt="Aquaservice Plus в щите IP40 на 18 модулей" loading="lazy"></div>
+  <span class="badge badge--water">Долив</span>
+  <h3>Plus</h3>
+  <p class="tier-sub">Всё из базовой версии, кроме входов контроля, и ещё сам доливает воду: по датчику уровня воды или без него. Управляемых выходов три: сауна и ещё два устройства. Для бассейна, где уровень приходится поправлять постоянно.</p>
+  <ul class="tier-list">
+    <li><span>Фильтрация и нагрев: постоянно или по расписанию</span><i class="yes" aria-label="есть"></i></li><li><span>Защита насоса фильтрации от сухого хода</span><i class="yes" aria-label="есть"></i></li><li><span>Затопление: отключит оборудование, включит дренаж</span><i class="yes" aria-label="есть"></i></li><li class="add"><span>Долив: по датчику уровня воды или без него</span><i class="yes" aria-label="есть"></i></li><li class="no"><span>Измерение и дозация pH и Redox</span><i class="no-mark" aria-label="нет"></i></li><li class="no"><span>Прямое измерение хлора</span><i class="no-mark" aria-label="нет"></i></li>
+  </ul>
+  <p class="tier-price">Цена по запросу</p>
+  <div class="tier-foot"><a class="btn" href="#zayavka" data-tier="Plus">Запросить цену</a><a class="link-arrow" href="/akvas-site/bloki#plus">Подробнее <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+</article>
+<article class="tier rv rv-d2">
+  <div class="tier-scene"><img src="/akvas-site/assets/img/blok-pro.webp" width="619" height="644" style="--w:0.741" alt="Aquaservice PRO в щите IP40 на 24 модуля" loading="lazy"></div>
+  <span class="badge badge--water">pH и Redox</span>
+  <h3>PRO</h3>
+  <p class="tier-sub">Сам измеряет pH и Redox, дозирует гипохлорит натрия и pH-минус или pH-плюс, коагулянт по расписанию. Для бассейна, где не хотят следить за водой вручную каждый день.</p>
+  <ul class="tier-list">
+    <li><span>Фильтрация и нагрев: постоянно или по расписанию</span><i class="yes" aria-label="есть"></i></li><li><span>Защита насоса фильтрации от сухого хода</span><i class="yes" aria-label="есть"></i></li><li><span>Затопление: отключит оборудование, включит дренаж</span><i class="yes" aria-label="есть"></i></li><li><span>Долив: по датчику уровня воды или без него</span><i class="yes" aria-label="есть"></i></li><li class="add"><span>Измерение и дозация pH и Redox</span><i class="yes" aria-label="есть"></i></li><li class="no"><span>Прямое измерение хлора</span><i class="no-mark" aria-label="нет"></i></li>
+  </ul>
+  <p class="tier-price">Цена по запросу</p>
+  <div class="tier-foot"><a class="btn" href="#zayavka" data-tier="PRO">Запросить цену</a><a class="link-arrow" href="/akvas-site/bloki#pro">Подробнее <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+</article>
+<article class="tier tier--top rv rv-d3" data-glow>
+  <div class="tier-scene"><img src="/akvas-site/assets/img/blok-pro-cl.webp" width="619" height="644" style="--w:0.741" alt="Aquaservice PRO Cl в щите IP40 на 24 модуля" loading="lazy"></div>
+  <span class="badge badge--brand">Cl</span>
+  <h3>PRO Cl</h3>
+  <p class="tier-sub">Всё, что умеет PRO, и прямое измерение хлора. Датчик хлора можно поставить сразу или позже.</p>
+  <ul class="tier-list">
+    <li><span>Фильтрация и нагрев: постоянно или по расписанию</span><i class="yes" aria-label="есть"></i></li><li><span>Защита насоса фильтрации от сухого хода</span><i class="yes" aria-label="есть"></i></li><li><span>Затопление: отключит оборудование, включит дренаж</span><i class="yes" aria-label="есть"></i></li><li><span>Долив: по датчику уровня воды или без него</span><i class="yes" aria-label="есть"></i></li><li><span>Измерение и дозация pH и Redox</span><i class="yes" aria-label="есть"></i></li><li class="add"><span>Прямое измерение хлора</span><i class="yes" aria-label="есть"></i></li>
+  </ul>
+  <p class="tier-price">Цена по запросу</p>
+  <div class="tier-foot"><a class="btn" href="#zayavka" data-tier="PRO Cl">Запросить цену</a><a class="link-arrow" href="/akvas-site/bloki#pro-cl">Подробнее <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+</article></div>
+    <p class="tier-note">Синим отмечено, что версия добавляет к предыдущей. Щит на картинках — опция, бывает IP40 или IP54.</p>
+    <p class="more-link"><a class="link-arrow link-arrow--brand" href="/akvas-site/bloki#sravnenie">Сравнить версии подробно <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+  </div>
+</section>
+<section class="section" id="bylo">
+  <div class="container">
+    <div class="head head--split">
+      <div><p class="label">Было и стало</p><h2>В PRO один контроллер заменяет четыре прибора</h2></div>
+      <p class="lead">Пульт фильтрации и нагрева, станция дозации, блок переливной ёмкости, блок аттракционов. Приборы разных производителей, у каждого своё меню. В Aquaservice PRO и PRO Cl их работу делает один контроллер.</p>
+    </div>
+    <div class="ba rv-ph" data-ba>
+      <img class="ba-after" src="/akvas-site/assets/img/photo/shchit-stalo-1600.webp" srcset="/akvas-site/assets/img/photo/shchit-stalo-800.webp 800w, /akvas-site/assets/img/photo/shchit-stalo-1600.webp 1600w" sizes="(max-width: 1440px) 100vw, 1312px" width="1600" height="900" alt="Техпомещение после: на стене один щит Aquaservice" loading="lazy" decoding="async">
+      <img class="ba-before" src="/akvas-site/assets/img/photo/shchit-bylo-1600.webp" srcset="/akvas-site/assets/img/photo/shchit-bylo-800.webp 800w, /akvas-site/assets/img/photo/shchit-bylo-1600.webp 1600w" sizes="(max-width: 1440px) 100vw, 1312px" width="1600" height="900" alt="Техпомещение до: четыре прибора разных производителей и пучки проводов" loading="lazy" decoding="async">
+      <span class="ba-pin" data-x="17" style="left:17%;top:22%"><i>1</i>Пульт фильтрации и нагрева</span><span class="ba-pin" data-x="44" style="left:44%;top:18%"><i>2</i>Станция дозации</span><span class="ba-pin" data-x="65" style="left:65%;top:30%"><i>3</i>Блок переливной ёмкости</span><span class="ba-pin" data-x="84" style="left:84%;top:30%"><i>4</i>Блок аттракционов</span>
+      <span class="ba-pin ba-pin--ok" data-x="49" data-after style="left:49%;top:12%"><i>1</i>Aquaservice</span>
+      <span class="ba-tag ba-tag--l badge">Было: 4 прибора</span>
+      <span class="ba-tag ba-tag--r badge badge--brand">Стало: 1 контроллер</span>
+      <input type="range" min="0" max="100" value="90" step="0.5" aria-label="Сравнить щит до и после">
+      <span class="ba-line" aria-hidden="true"></span>
+      <span class="ba-knob" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9l-5 5 5 5M18 9l5 5-5 5"/></svg></span>
+    </div>
+    <div class="ba-foot">
+      <p class="ba-note">Иллюстрация. Потяните ползунок, чтобы сравнить.</p>
+      <div class="ba-sum">
+        <div class="ba-count">4 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg> 1</div>
+        <p>прибора в щите сводятся к одному контроллеру</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="kupit">
+  <div class="container">
+    <div class="head head--split">
+      <div><p class="label">Как купить</p><h2>От одного контроллера до монтажа на объекте</h2></div>
+      <p class="lead">Выберите, какую часть работы оставить себе.</p>
+    </div>
+    <div class="buy buy--full">
+      
+      <div class="docs"><a class="doc" href="#zayavka" data-buy="Только контроллер"><h3>Только контроллер</h3><p>С программой нужной версии, уходит со склада сразу. Щит собираете под свой объект.</p><span class="link-arrow link-arrow--brand"><span class="buy-cta">Заказать контроллер</span> <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="doc" href="#zayavka" data-buy="Сборка в щите"><h3>Сборка в щите</h3><p>Соберём контроллер с опциями в щит IP40 или IP54 под ваш объект. Останется повесить его и подключить оборудование, срок обсудим при заказе.</p><span class="link-arrow link-arrow--brand"><span class="buy-cta">Заказать сборку</span> <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="doc" href="#zayavka" data-buy="Монтаж и наладка"><h3>Монтаж и наладка</h3><p>Поможем укомплектовать объект, смонтировать оборудование, настроить и провести пусконаладку. Цена зависит от расстояния до объекта.</p><span class="link-arrow link-arrow--brand"><span class="buy-cta">Рассчитать монтаж</span> <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+    </div>
+    <p class="buy-note">Отправим в любой регион СДЭК или другой транспортной компанией. Цены с НДС или без, как вам удобнее.</p>
+  </div>
+</section>
+<section class="section" id="usloviya">
+  <div class="container split">
+    <div class="split-media">
+      <figure class="ph-fig">
+        <div class="ph ph--45 rv-ph" data-glow>
+          <img src="/akvas-site/assets/img/photo/shchit-ugol-768.webp" srcset="/akvas-site/assets/img/photo/shchit-ugol-480.webp 480w, /akvas-site/assets/img/photo/shchit-ugol-768.webp 768w" sizes="(max-width: 1023px) 100vw, 40vw" width="768" height="960" alt="Щит управления бассейном с контроллером Aquaservice на стене техпомещения, рядом силовой шкаф насосов" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="cap">Щит с контроллером Aquaservice в техпомещении</figcaption>
+      </figure>
+    </div>
+    <div>
+      <div class="head head--near"><p class="label">Условия</p><h2>Полная техподдержка</h2><p class="lead">Если нужно, поможем с подключением: покажем на схеме, куда что идёт. На вопросы по вашим объектам отвечаем сами.</p></div>
+      <ul class="rows" data-rail><li class="rv"><h3>Ставьте привычное оборудование</h3><p>Электроды pH и Redox подходят стандартные, насосы дозации трёх типов управления. Своих нет, возьмите у нас.</p></li><li class="rv"><h3>Программировать не нужно</h3><p>Программа уже в контроллере. На объекте вы задаёте режимы и расписания в меню.</p></li><li class="rv"><h3>Меньше выездов</h3><p>Контроллер бережёт насос фильтрации от сухого хода и перегрузки. С модулем связи вы видите объект в телефоне, по журналу смотрите, что было ночью, и едете, уже зная, что там.</p></li><li class="rv"><h3>Все объекты одним списком</h3><p>Обслуживаете двадцать бассейнов с модулями связи, видите все двадцать в одном приложении.</p></li></ul>
+      <div class="btn-row"><a class="btn" href="#zayavka" data-org>Получить условия</a><a class="btn btn--ghost" href="/akvas-site/dokumenty">Скачать схему подключения <svg class="arr arr--doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4.5 7.5L8 11l3.5-3.5M3 14h10"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="kto-my">
+  <div class="container">
+    <div class="who">
+      <div class="head head--near"><p class="label">Кто мы</p><h2>Спроектировали контроллер для своих объектов</h2><p class="lead">Аквасервис монтирует оборудование, строит и обслуживает бассейны. Контроллер мы спроектировали, чтобы следить за своими объектами на расстоянии. Теперь продаём контроллер отдельно. За объектами и сейчас смотрим через то же приложение, что получают клиенты.</p></div>
+      <figure class="who-fig">
+        <div class="ph who-ph rv-ph" data-glow>
+          <img src="/akvas-site/assets/img/photo/otdyh-01-1280.webp" srcset="/akvas-site/assets/img/photo/otdyh-01-800.webp 800w, /akvas-site/assets/img/photo/otdyh-01-1280.webp 1280w" sizes="(max-width: 1023px) 100vw, 56vw" width="1280" height="720" alt="Бассейн аквакомплекса: чаша с лестницей и переливной решёткой, за водой навесы и домики" loading="lazy" decoding="async">
+        </div>
+        <figcaption class="cap">Аквакомплекс, 2500 м³. Управляется нашим оборудованием.</figcaption>
+      </figure>
+      <div class="who-gs">
+        <div class="who-g">
+          <b>12<small>месяцев</small></b>
+          <p><span>Гарантия</span>За программу и сборку отвечаем мы, при сбое программу восстановим сами.</p>
+        </div>
+        <div class="who-g">
+          <b><small class="pre">почти</small>10<small>лет</small></b>
+          <p>столько системы работают на наших объектах</p>
+        </div>
+      </div>
+    </div>
+    <div class="onsite">
+      <p class="label">На объектах</p>
+      <div class="onsite-row" data-rail>
+        <figure class="onsite-card rv">
+          <div class="ph ph--45 zoom"><img src="/akvas-site/assets/img/photo/shchit-front-1200.webp" srcset="/akvas-site/assets/img/photo/shchit-front-600.webp 600w, /akvas-site/assets/img/photo/shchit-front-1200.webp 1200w" sizes="(max-width: 767px) 80vw, (max-width: 1023px) 50vw, 330px" width="1200" height="1500" alt="Щит управления с контроллером Aquaservice: ряды подписаны по-русски, на дверце наклейка AQUA SERVICE" loading="lazy" decoding="async"></div>
+          <figcaption class="cap">Щит с контроллером Aquaservice на объекте с большой и малой ванной</figcaption>
+        </figure>
+        <figure class="onsite-card rv rv-d1">
+          <div class="ph ph--45 zoom"><img src="/akvas-site/assets/img/photo/tehpom-nasosy-576.webp" srcset="/akvas-site/assets/img/photo/tehpom-nasosy-400.webp 400w, /akvas-site/assets/img/photo/tehpom-nasosy-576.webp 576w" sizes="(max-width: 767px) 80vw, (max-width: 1023px) 50vw, 330px" width="576" height="720" alt="Техпомещение: насосы фильтрации, на стене щит Aquaservice" loading="lazy" decoding="async"></div>
+          <figcaption class="cap">Насосы фильтрации и щит Aquaservice в техпомещении</figcaption>
+        </figure>
+        <figure class="onsite-card onsite-obj rv rv-d2">
+          <div class="ph zoom"><img src="/akvas-site/assets/img/photo/sport-01-1600.webp" srcset="/akvas-site/assets/img/photo/sport-01-800.webp 800w, /akvas-site/assets/img/photo/sport-01-1600.webp 1600w" sizes="(max-width: 767px) 80vw, (max-width: 1023px) 100vw, 660px" width="1600" height="1067" alt="Муниципальный бассейн 25 м с дорожками" loading="lazy" decoding="async"></div>
+          <figcaption><b>Муниципальный бассейн 25 метров</b><span>Реконструкция.</span></figcaption>
+        </figure>
+      </div>
+      <div class="who-foot">
+        <p class="who-line">Покажем объекты в работе.</p>
+        <a class="btn btn--ghost" href="/akvas-site/obekty">Фото с объектов <svg class="arr arr--right" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="voprosy">
+  <div class="container faq-grid" data-glow="off">
+    <div><p class="label">Вопросы</p><h2>Что спрашивают про Aquaservice</h2></div>
+    <div class="faq" data-more="5"><details><summary>Подойдёт ли Aquaservice к нашему бассейну?</summary><div class="faq-a"><p>Aquaservice работает на бассейнах от небольших частных до муниципальных, скиммерных и переливных. Нашим оборудованием управляется аквакомплекс на 2500 м³. Насос фильтрации до <span class="todo" title="Заглушка: заменить перед запуском">8</span> кВт. Пришлите параметры, подберём версию.</p></div></details><details><summary>Кто поставит и настроит контроллер?</summary><div class="faq-a"><p>Монтажная или сервисная компания. Программа уже в контроллере, на объекте она задаёт режимы и расписания в меню. Если нужно, поможем укомплектовать объект, смонтировать оборудование, настроить и провести пусконаладку. Цена зависит от расстояния.</p></div></details><details><summary>Сколько стоит контроллер?</summary><div class="faq-a"><p>Зависит от версии и опций, а ещё от того, нужна ли сборка или монтаж. Оставьте заявку, пришлём расчёт с НДС или без.</p></div></details><details><summary>Как контроллер понимает, что насос работает всухую?</summary><div class="faq-a"><p>По току. Для насоса задают нижний и верхний предел. Когда насос качает воздух, ток падает, а когда его клинит, растёт. Стоит току выйти за предел, контроллер останавливает насос и поднимает аварию. С модулем связи она приходит в приложение на телефон и ПК.</p></div></details><details><summary>Чем PRO дозирует хлор?</summary><div class="faq-a"><p>Гипохлоритом натрия. Он жидкий, дозируется и проходит по СанПиН.</p></div></details><details><summary>Пьезокнопка есть в любой версии?</summary><div class="faq-a"><p>Да, даже в Aquaservice. Кнопку ставите свою или берёте нашу. Она включает насос аттракциона: противоток, водопад, гейзер.</p></div></details><details><summary>Что будет, если на объекте пропала связь?</summary><div class="faq-a"><p>Контроллер продолжает работать по своей программе. Пропадут только уведомления и управление с телефона. В приложении объект будет помечен «Прибор не на связи», и вы сразу поймёте, что дело в связи.</p></div></details><details><summary>Можно управлять на месте, без телефона?</summary><div class="faq-a"><p>Да, через меню на самом контроллере. В PRO и PRO Cl можно поставить выносной монитор: сенсорный экран 7″ вешают там, где удобно, и в техпомещение ходить не нужно.</p></div></details><details><summary>Можно купить только контроллер?</summary><div class="faq-a"><p>Да. В комплекте контроллер с программой нужной версии, датчик тока насоса фильтрации и инструкция, у PRO и PRO Cl ещё модули pH и Redox. Со склада уходит сразу, остальное докупаете под объект. Контроллер можно поставить в свой щит или взять наш щит IP40 или IP54 и собрать всё в нём. Монтаж и наладку на объекте делаем по отдельному прайсу, цена зависит от расстояния.</p></div></details><details><summary>На каких условиях работаем?</summary><div class="faq-a"><p>Полная техподдержка и помощь с подключением: покажем на схеме, куда что идёт. Оставьте заявку с названием организации, пришлём условия и расчёт.</p></div></details><details><summary>Можно поставить насосы и электроды, с которыми мы уже работаем?</summary><div class="faq-a"><p>Да. Подходят стандартные электроды pH и Redox и насосы дозации трёх типов управления, список на <a href="/akvas-site/bloki#podklyuchenie">странице версий</a>. Своих нет, возьмите у нас.</p></div></details><details><summary>Нужно ли программировать контроллер?</summary><div class="faq-a"><p>Нет. Программа уже в контроллере. На объекте вы задаёте режимы и расписания через меню.</p></div></details><details><summary>Кто платит за SIM‑карту?</summary><div class="faq-a"><p>SIM‑карта нужна только сотовому модулю: ставите свою, тариф выбираете сами.</p></div></details><details><summary>Нужно ли обновлять прошивку?</summary><div class="faq-a"><p>Обычно не нужно. Если понадобится, приедет наш инженер или контроллер можно отправить нам.</p></div></details><details><summary>Что с гарантией на насосы и электроды?</summary><div class="faq-a"><p>На них действует гарантия производителя. Если брали их у нас, с гарантийным случаем поможем сами. Нужен срочный ремонт контроллера? Позвоните, подскажем самый быстрый путь.</p></div></details></div>
+  </div>
+</section>
+<section class="section section--stone" id="zayavka">
+  <div class="container form-wrap">
+    <div class="form-side">
+      <p class="label">Заявка</p>
+      <h2>Рассчитаем контроллер для вашего бассейна</h2>
+      <p class="lead">Напишите, что за бассейн и в каком виде нужен контроллер. Подберём версию и пришлём расчёт с условиями <span class="todo" title="Заглушка: заменить перед запуском">в течение рабочего дня</span>.</p>
+      <div class="contact-phones"><a class="contact-big" href="tel:+79050170001" data-goal="phone">+7 905 017-00-01</a><a class="contact-big" href="tel:+79107391841" data-goal="phone">+7 910 739-18-41</a></div>
+      <a class="contact-line" href="mailto:intservis@mail.ru"><span class="todo" title="Заглушка: заменить перед запуском">intservis@mail.ru</span></a>
+      <p class="muted">Удобнее в мессенджере?</p>
+      <div class="messengers"><span class="badge badge--line"><span class="todo" title="Заглушка: заменить перед запуском">Telegram</span></span><span class="badge badge--line"><span class="todo" title="Заглушка: заменить перед запуском">WhatsApp</span></span><span class="badge badge--line"><span class="todo" title="Заглушка: заменить перед запуском">Max</span></span></div>
+      <ul class="trust trust--desk" data-glow>
+        <li><i>12</i><b>месяцев</b><span>гарантия на контроллер</span></li>
+        <li><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5"/><path d="M9 2.5v2.5M15 2.5v2.5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5M9.5 12.2l1.7 1.7 3.4-3.6"/></svg></i><b>Программа уже в контроллере</b><span>На объекте вы задаёте режимы и расписания в меню</span></li>
+        <li><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></svg></i><b>Полная техподдержка</b><span>Поможем с подключением, на вопросы по объектам отвечаем сами</span></li>
+      </ul>
+    </div>
+    <form class="lead-form" data-endpoint="" data-email="intservis@mail.ru" novalidate>
+      <label class="f"><span>Имя</span><input name="name" autocomplete="name" required></label>
+      <label class="f"><span>Телефон или почта</span><input name="contact" autocomplete="tel" required></label>
+      <label class="f f--pair"><span>Организация</span><input name="org" autocomplete="organization"></label>
+      <label class="f f--pair"><span>Город объекта</span><input name="city" autocomplete="address-level2"></label>
+      <fieldset class="f wide"><legend>Что нужно</legend><div class="chips"><label><input type="radio" name="buy" value="Только контроллер"><span>Только контроллер</span></label><label><input type="radio" name="buy" value="Сборка в щите"><span>Сборка в щите</span></label><label><input type="radio" name="buy" value="Монтаж и наладка"><span>Монтаж и наладка</span></label><label><input type="radio" name="buy" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset>
+      <fieldset class="f wide"><legend>Какая версия интересует</legend><div class="chips"><label><input type="radio" name="tier" value="Aquaservice"><span>Aquaservice</span></label><label><input type="radio" name="tier" value="Plus"><span>Plus</span></label><label><input type="radio" name="tier" value="PRO"><span>PRO</span></label><label><input type="radio" name="tier" value="PRO Cl"><span>PRO Cl</span></label><label><input type="radio" name="tier" value="Пока не знаю"><span>Пока не знаю</span></label></div></fieldset>
+      <fieldset class="f wide"><legend>Опции</legend><div class="chips"><label><input type="checkbox" name="opts" value="Щит IP40/IP54"><span>Щит IP40/IP54</span></label><label><input type="checkbox" name="opts" value="Модуль связи"><span>Модуль связи</span></label><label><input type="checkbox" name="opts" value="Выносной монитор"><span>Выносной монитор</span></label><label><input type="checkbox" name="opts" value="Электроды и насосы дозации"><span>Электроды и насосы дозации</span></label><label><input type="checkbox" name="opts" value="Пьезокнопка и датчики"><span>Пьезокнопка и датчики</span></label></div></fieldset>
+      <label class="f wide"><span>Об объекте <em>необязательно</em></span><textarea name="message" rows="3" placeholder="Например: переливной, 120 м³, какие насосы стоят, сдача в мае"></textarea></label>
+      <label class="consent wide"><input type="checkbox" name="consent" required><span>Согласен на <a href="/akvas-site/soglasie">обработку персональных данных</a> по <a href="/akvas-site/politika">политике конфиденциальности</a></span></label>
+      <button class="btn btn--l wide" type="submit">Получить расчёт</button>
+      <p class="form-status wide" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container">
+ <div class="panel footer-panel" data-glow="off">
+  <div class="footer-in">
+    <div class="footer-brand">
+      <img src="/akvas-site/assets/img/logo-white.svg" alt="Aquaservice" width="77" height="72">
+      <p>Контроллер для бассейна: собственная разработка и производство. Отгружаем в любой регион.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Продукт</h4>
+      <a href="/akvas-site/bloki">Версии</a><a href="/akvas-site/obekty">Объекты</a>
+    </div>
+    <div class="footer-col">
+      <h4>Компания</h4>
+      <a href="/akvas-site/dokumenty">Документы</a><a href="/akvas-site/kontakty">Контакты</a>
+    </div>
+    <div class="footer-contacts">
+      <h4>Связаться</h4>
+      <div class="contact-phones"><a class="contact-big" href="tel:+79050170001">+7 905 017-00-01</a><a class="contact-big" href="tel:+79107391841">+7 910 739-18-41</a></div>
+      <a href="mailto:intservis@mail.ru"><span class="todo" title="Заглушка: заменить перед запуском">intservis@mail.ru</span></a>
+      <span class="muted"><span class="todo" title="Заглушка: заменить перед запуском">398059, Липецк, пл. Коммунальная, д. 9, <span class="nobr">оф. 506-2</span></span></span><br>
+      <a class="btn" href="#zayavka">Запросить цену</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span><span class="todo" title="Заглушка: заменить перед запуском">ООО «АКВАСЕРВИС», ИНН 0000000000, ОГРН 1194827008639</span></span>
+    <a href="/akvas-site/politika">Политика конфиденциальности</a>
+    <a href="/akvas-site/soglasie">Согласие на обработку данных</a>
+    <span>© 2026 Аквасервис</span>
+  </div>
+ </div>
+ </div>
+</footer>
+
+<div class="fab" data-fab>
+  <button class="fab-btn" type="button" aria-label="Связаться: заявка, телефон, мессенджеры" aria-expanded="false" aria-controls="fab-panel"><svg class="fab-i fab-i--chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.75c4.83 0 8.5 3.36 8.5 7.6s-3.67 7.6-8.5 7.6c-1 0-1.97-.14-2.86-.42L4.5 20.25l1.2-3.75C4.3 15.13 3.5 13.32 3.5 11.35c0-4.24 3.67-7.6 8.5-7.6z"/></svg><svg class="fab-i fab-i--close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  <div class="fab-panel" id="fab-panel" role="dialog" aria-labelledby="fab-title" aria-hidden="true">
+    <p class="fab-title" id="fab-title">Подберём версию под ваш объект</p>
+    <a class="btn fab-cta" href="#zayavka" data-fab-form>Оставить заявку <svg class="arr arr--down" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+    <a class="fab-phone" href="tel:+79050170001" data-goal="phone"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3.5h2.6l1.6 4.2-2.1 1.4a11.5 11.5 0 0 0 6.6 6.6l1.4-2.1 4.2 1.6v2.6a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></svg></i><span><small>Позвонить</small>+7 905 017-00-01</span></a>
+    <p class="fab-sub">Или напишите в мессенджер</p>
+    <div class="fab-chips"><span class="fab-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 4.3 3.4 11c-.8.3-.8 1.4 0 1.7l4.2 1.4 1.7 5.1c.2.6 1 .8 1.5.3l2.4-2.4 4.3 3.1c.6.4 1.4.1 1.5-.6l2.8-13.4c.2-.8-.6-1.4-1.2-1.1z"/><path d="m7.6 14.1 9.6-6.3-6.9 7.4"/></svg><span class="todo" title="Заглушка: заменить перед запуском">Telegram</span></span><span class="fab-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.3 8.2c.3-.3.7-.3.9 0l.8 1.5c.1.3.1.5-.1.7l-.6.6c.5 1.2 1.5 2.1 2.7 2.7l.6-.6c.2-.2.5-.2.7-.1l1.5.8c.3.2.3.6 0 .9-.6.6-1.5.9-2.4.6a7.4 7.4 0 0 1-4.4-4.4c-.3-.9 0-1.8.6-2.4z"/></svg><span class="todo" title="Заглушка: заменить перед запуском">WhatsApp</span></span><span class="fab-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5h13a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.2l-4.8 3.4v-3.4h-1a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.2"/></svg><span class="todo" title="Заглушка: заменить перед запуском">Max</span></span></div>
+  </div>
+</div>
+<script src="/akvas-site/assets/js/site.js?v=3f853e54" defer></script>
+<script type="module" src="/akvas-site/assets/js/scene.js?v=3f853e54"></script>
+
+</body>
+</html>
